@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --card-bg: rgba(18, 18, 26, 0.6);
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shine: rgba(255, 255, 255, 0.05);
+  
+  /* Brand Colors */
+  --facebook: #1877f2;
+  --twitter: #1da1f2;
+  --instagram: #e4405f;
+  --linkedin: #0a66c2;
+  --youtube: #ff0000;
+  --github: #6e5494;
+  --tiktok: #00f2ea;
+  --discord: #5865f2;
+  --snapchat: #fffc00;
+  --pinterest: #bd081c;
+  --reddit: #ff4500;
+  --whatsapp: #25d366;
+  --telegram: #0088cc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(34, 211, 238, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  width: 100%;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 1px 0 var(--glass-shine) inset;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+  padding: 2.5rem;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 1px 0 var(--glass-shine) inset;
+}
+
+.card-header {
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.card-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.card-header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.card ul {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  gap: 1rem;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (max-width: 768px) {
+  .card ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.875rem;
+  }
+  .card {
+    padding: 2rem;
+    border-radius: 20px;
+  }
+  .card-header h2 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+  .card ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+}
+
+.card ul li {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  outline: none;
+}
+
+.card ul li a:focus-visible .svg {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.svg {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1rem;
+  height: 54px;
+  width: 54px;
+  border-radius: 16px;
+  color: var(--text-secondary);
+  fill: currentColor;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  display: block;
+}
+
+.svg:hover {
+  cursor: pointer;
+}
+
+.text {
+  opacity: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  position: absolute;
+  z-index: 9999;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(0, 0, 0, 0.8);
+}
+
+/* Isometric projection effect */
+.iso-pro {
+  transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.iso-pro span {
+  opacity: 0;
+  position: absolute;
+  border-radius: 16px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 54px;
+  width: 54px;
+  background: currentColor;
+}
+
+.iso-pro:hover .text {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.iso-pro:hover span {
+  opacity: 1;
+}
+
+.iso-pro:hover span:nth-child(1) {
+  opacity: 0.1;
+}
+
+.iso-pro:hover span:nth-child(2) {
+  opacity: 0.15;
+  transform: translate(4px, -4px);
+}
+
+.iso-pro:hover span:nth-child(3) {
+  opacity: 0.2;
+  transform: translate(8px, -8px);
+}
+
+.iso-pro:hover a > .svg {
+  transform: translate(12px, -12px);
+}
+
+/* Brand color hover states */
+.iso-pro.facebook { color: var(--facebook); }
+.iso-pro.facebook:hover .svg {
+  color: var(--facebook);
+  background: rgba(24, 119, 242, 0.1);
+  border-color: rgba(24, 119, 242, 0.3);
+  box-shadow: 0 8px 32px rgba(24, 119, 242, 0.3);
+}
+
+.iso-pro.twitter { color: var(--twitter); }
+.iso-pro.twitter:hover .svg {
+  color: var(--twitter);
+  background: rgba(29, 161, 242, 0.1);
+  border-color: rgba(29, 161, 242, 0.3);
+  box-shadow: 0 8px 32px rgba(29, 161, 242, 0.3);
+}
+
+.iso-pro.instagram { color: var(--instagram); }
+.iso-pro.instagram:hover .svg {
+  color: var(--instagram);
+  background: rgba(228, 64, 95, 0.1);
+  border-color: rgba(228, 64, 95, 0.3);
+  box-shadow: 0 8px 32px rgba(228, 64, 95, 0.3);
+}
+
+.iso-pro.linkedin { color: var(--linkedin); }
+.iso-pro.linkedin:hover .svg {
+  color: var(--linkedin);
+  background: rgba(10, 102, 194, 0.1);
+  border-color: rgba(10, 102, 194, 0.3);
+  box-shadow: 0 8px 32px rgba(10, 102, 194, 0.3);
+}
+
+.iso-pro.youtube { color: var(--youtube); }
+.iso-pro.youtube:hover .svg {
+  color: var(--youtube);
+  background: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
+}
+
+.iso-pro.github { color: var(--github); }
+.iso-pro.github:hover .svg {
+  color: var(--github);
+  background: rgba(110, 84, 148, 0.1);
+  border-color: rgba(110, 84, 148, 0.3);
+  box-shadow: 0 8px 32px rgba(110, 84, 148, 0.3);
+}
+
+.iso-pro.tiktok { color: var(--tiktok); }
+.iso-pro.tiktok:hover .svg {
+  color: var(--tiktok);
+  background: rgba(0, 242, 234, 0.1);
+  border-color: rgba(0, 242, 234, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 242, 234, 0.3);
+}
+
+.iso-pro.discord { color: var(--discord); }
+.iso-pro.discord:hover .svg {
+  color: var(--discord);
+  background: rgba(88, 101, 242, 0.1);
+  border-color: rgba(88, 101, 242, 0.3);
+  box-shadow: 0 8px 32px rgba(88, 101, 242, 0.3);
+}
+
+.iso-pro.snapchat { color: var(--snapchat); }
+.iso-pro.snapchat:hover .svg {
+  color: var(--snapchat);
+  background: rgba(255, 252, 0, 0.1);
+  border-color: rgba(255, 252, 0, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 252, 0, 0.25);
+}
+
+.iso-pro.pinterest { color: var(--pinterest); }
+.iso-pro.pinterest:hover .svg {
+  color: var(--pinterest);
+  background: rgba(189, 8, 28, 0.1);
+  border-color: rgba(189, 8, 28, 0.3);
+  box-shadow: 0 8px 32px rgba(189, 8, 28, 0.3);
+}
+
+.iso-pro.reddit { color: var(--reddit); }
+.iso-pro.reddit:hover .svg {
+  color: var(--reddit);
+  background: rgba(255, 69, 0, 0.1);
+  border-color: rgba(255, 69, 0, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 69, 0, 0.3);
+}
+
+.iso-pro.whatsapp { color: var(--whatsapp); }
+.iso-pro.whatsapp:hover .svg {
+  color: var(--whatsapp);
+  background: rgba(37, 211, 102, 0.1);
+  border-color: rgba(37, 211, 102, 0.3);
+  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+}
+
+.iso-pro.telegram { color: var(--telegram); }
+.iso-pro.telegram:hover .svg {
+  color: var(--telegram);
+  background: rgba(0, 136, 204, 0.1);
+  border-color: rgba(0, 136, 204, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 136, 204, 0.3);
+}
+
+/* Staggered animation on load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.card ul li {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.card ul li:nth-child(1) { animation-delay: 0.1s; }
+.card ul li:nth-child(2) { animation-delay: 0.15s; }
+.card ul li:nth-child(3) { animation-delay: 0.2s; }
+.card ul li:nth-child(4) { animation-delay: 0.25s; }
+.card ul li:nth-child(5) { animation-delay: 0.3s; }
+.card ul li:nth-child(6) { animation-delay: 0.35s; }
+.card ul li:nth-child(7) { animation-delay: 0.4s; }
+.card ul li:nth-child(8) { animation-delay: 0.45s; }
+.card ul li:nth-child(9) { animation-delay: 0.5s; }
+.card ul li:nth-child(10) { animation-delay: 0.55s; }
+.card ul li:nth-child(11) { animation-delay: 0.6s; }
+.card ul li:nth-child(12) { animation-delay: 0.65s; }
+.card ul li:nth-child(13) { animation-delay: 0.7s; }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card ul li,
+  .svg,
+  .text,
+  .iso-pro,
+  .iso-pro span {
+    animation: none;
+    transition: none;
+  }
+}
